@@ -13,6 +13,7 @@ let imgBaseUrl = '';
 
 
 if (process.env.NODE_ENV == 'development') {
+	baseUrl = '//localhost:8001';
     imgBaseUrl = '/img/';
 
 }else if(process.env.NODE_ENV == 'production'){

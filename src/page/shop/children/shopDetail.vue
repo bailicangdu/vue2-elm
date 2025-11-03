@@ -1,8 +1,17 @@
- <template>
+<template>
 	<div class="rating_page">
         <head-top head-title="商家详情" go-back='true'></head-top>
         <section class="activities_container">
-            <header>活动与属性</header>
+            <header>
+  <span>活动与属性</span>
+  <svg 
+    class="follow-btn" 
+    :class="{ 'followed': isFollowed }"
+    @click="toggleFollow"
+  >
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#heart"></use>
+  </svg>
+</header>
             <ul class="actibities_ul">
                 <li v-for="item in shopDetail.activities" :key="item.id">
                     <span :style='{backgroundColor: "#" + item.icon_color}'>{{item.icon_name}}</span>
@@ -87,7 +96,8 @@
             return{
                licenseImg: null,
                showlicenseImg: false,
-               imgBaseUrl
+               imgBaseUrl,
+               isFollowed: false
             }
         },
         mounted(){
@@ -107,6 +117,10 @@
                 this.licenseImg = img;
                 this.showlicenseImg = true;
             },
+            toggleFollow() {
+                this.isFollowed = !this.isFollowed;
+                // 这里可以添加关注/取消关注的API调用
+            }
         }
     }
 </script>
@@ -134,6 +148,20 @@
             padding-left: .6rem;
             border-bottom: 1px solid #f1f1f1;
             margin-bottom: .3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .follow-btn{
+                width: 1.2rem;
+                height: 1.2rem;
+                margin-right: .6rem;
+                cursor: pointer;
+                fill: #ccc;
+                transition: fill 0.3s;
+                &.followed {
+                    fill: #ff4444;
+                }
+            }
         }
         .actibities_ul{
             padding: 0 .6rem;

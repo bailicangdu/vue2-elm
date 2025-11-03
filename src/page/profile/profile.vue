@@ -111,6 +111,22 @@
                         </span>
                     </div>
                 </router-link>
+                <!-- 关注店铺 -->
+                <router-link to='/profile/followShop' class="myorder">
+                    <aside>
+                        <svg fill="#ff4444">
+                            <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#heart"></use>
+                        </svg>
+                    </aside>
+                    <div class="myorder-div">
+                        <span>关注店铺</span>
+                        <span class="myorder-divsvg">
+                            <svg fill="#bbb">
+                                <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#arrow-right"></use>
+                            </svg>
+                        </span>
+                    </div>
+                </router-link>
                 <!-- 下载饿了么APP -->
                 <router-link to='/download' class="myorder">
                     <aside>
