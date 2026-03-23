@@ -2,7 +2,7 @@ name: Close Inactive Issue
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 48 72 96 120"
 
 jobs:
   close-issues:
